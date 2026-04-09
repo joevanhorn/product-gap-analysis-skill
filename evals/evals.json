@@ -1,0 +1,23 @@
+{
+  "skill_name": "product-gap-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have an Excel file at [PATH]/FY27 Product Gaps Master.xlsx — it has several tabs, some with OIG in the name. I want to unify all the OIG tabs into a single structured tab with no duplicates. The DellAccenture tab has a ton of items so just exclude it. For sub-items, fold them into the parent row. For duplicates, merge the descriptions.",
+      "expected_output": "A new unified tab written to a copy of the file containing all OIG gaps deduplicated, with merged descriptions, sub-items folded into Additional Notes, and net-new gaps from customer tabs added with source attribution. Should use the standard 12-column schema.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I've got [PATH]/Product Gaps Master.xlsx which has a Unified tab already. Can you group all those gaps into thematic clusters and write a new tab? I want a Gap Details column showing which specific gaps are in each group.",
+      "expected_output": "A new grouped tab with 8-14 thematic groups, each row containing Group ID, Group Name, Description, aggregated accounts/revenue, and a Gap Details column listing constituent gap IDs and names.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I have two files: [PATH]/Product Gaps.xlsx has product gap data across several tabs including a raw Salesforce export, a priorities tab curated by Joe, and a top-10 list from Dan. There's also [PATH]/salesforce-report.xls which is a Salesforce opportunity report. Help me figure out the top 12 most important gaps based on cross-tab signal and revenue, excluding the Nike and Dell customer-specific tabs since those are already prioritized. Weight Joe's and Dan's tabs more heavily since those are editorial picks.",
+      "expected_output": "A prioritized top 12 list with gap names, account counts, revenue figures (from the Salesforce report), which tabs each gap appears in, and a 1-sentence rationale. Joe's and Dan's curated items should rank higher than purely revenue-driven items.",
+      "files": []
+    }
+  ]
+}
